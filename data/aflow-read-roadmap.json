@@ -2,22 +2,27 @@
   "schemaVersion": 1,
   "product": "Aflow Read",
   "tagline": "Your books. Your space. Your reading experience.",
-  "lastReviewed": "2026-11-12",
-  "reviewNote": "Public availability and version 1.0.1 capabilities reviewed. Future directions remain subject to change.",
+  "lastReviewed": "2026-11-28",
+  "reviewNote": "Checked current App Store availability, the submitted TXT update and the next development priorities.",
   "publication": {
     "phase": "released",
     "acceptedPublicRelease": {
-      "version": "1.0.1",
-      "releasedOn": "2026-11-11",
+      "version": "1.0.3",
+      "releasedOn": "2026-11-24",
       "appStoreURL": "https://apps.apple.com/app/id6806921026"
     },
-    "notice": "Aflow Read 1.0.1 is available now on the App Store for iPhone and iPad, with EPUB, PDF and CBZ support."
+    "notice": "Available on the App Store: Aflow Read 1.0.3 for iPhone and iPad, with EPUB, PDF, CBZ and CBR support.",
+    "submittedForReview": {
+      "id": "plain-text",
+      "version": "1.0.4",
+      "summary": "Adds plain-text (TXT) reading and includes stability and reliability improvements. The update is awaiting App Review and is not yet available to download."
+    }
   },
   "expectations": "This roadmap shares our direction, not guaranteed release commitments. Priorities, scope and order may change as we learn from readers and testing. No release dates or future prices are promised.",
   "philosophy": "A native reading experience for iPhone and iPad, built around the books you own. Basic reading and library management should not depend on a subscription, a cloud service or an external library-management tool.",
   "performance": {
     "title": "A growing library should still feel like yours.",
-    "description": "Responsiveness is a continuing priority across every phase: fast browsing, efficient cover loading and updates that focus on changed books. We are building for larger personal collections without promising a fixed book-count or device-performance guarantee."
+    "description": "Smooth library browsing, responsive reading and reliable refresh matter in every phase. We work to keep large collections manageable, preserve reading progress and annotations, and give you control of your files on your device and in iCloud Drive."
   },
   "contact": {
     "label": "Share a feature idea",
@@ -29,20 +34,20 @@
       "id": "available",
       "title": "Available Now",
       "eyebrow": "In the public release",
-      "description": "Read and organize your own EPUB ebooks, PDF documents and CBZ comics with Aflow Read 1.0.1.",
+      "description": "Read and organize your own EPUB ebooks, PDF documents, and CBZ and CBR comics with Aflow Read 1.0.3.",
       "emptyMessage": ""
     },
     {
       "id": "up-next",
       "title": "Up Next",
       "eyebrow": "First development priority",
-      "description": "Further format work, beyond the EPUB, PDF and CBZ support available today. Features here are not yet available."
+      "description": "FictionBook (FB2) is the next planned format."
     },
     {
       "id": "planned",
       "title": "Planned",
-      "eyebrow": "Organization, then connection",
-      "description": "After the expanded format foundation: Smart Library and organization first, followed by Calibre integration."
+      "eyebrow": "Formats, organization and integration",
+      "description": "After FB2, we plan to explore more ebook formats, then expand library organization and work on Calibre integration."
     },
     {
       "id": "exploring",
@@ -60,55 +65,40 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-12",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Page navigation and zoom.",
         "Bookmarks and saved reading progress.",
         "Import and organize PDFs in your personal library."
       ],
-      "releasedVersion": "1.0.1"
-    },
-    {
-      "id": "plain-text",
-      "title": "Plain text, thoughtfully presented",
-      "description": "Explore TXT import and reading with dependable text handling and a place in your personal library.",
-      "status": "up-next",
-      "category": "Reading formats",
-      "displayOrder": 20,
-      "lastReviewed": "2026-11-05",
-      "details": [
-        "Unicode and character-encoding handling.",
-        "Readable typography, navigation and saved progress.",
-        "Metadata integration and appropriate large-file behaviour."
-      ]
+      "releasedVersion": "1.0.3"
     },
     {
       "id": "comic-formats",
-      "title": "CBZ comics",
-      "description": "Enjoy CBZ comics and manga in your personal library.",
+      "title": "CBZ and CBR comics",
+      "description": "Read supported CBZ and CBR comics and manga from your personal library.",
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 20,
-      "lastReviewed": "2026-11-12",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Zoom, reading direction and flexible page layouts.",
         "Bookmarks and saved reading progress.",
-        "Bring your own CBZ files; comics are not included."
+        "Bring your own CBZ and CBR files; comics are not included."
       ],
-      "releasedVersion": "1.0.1"
+      "releasedVersion": "1.0.3"
     },
     {
       "id": "tags-smart-collections",
-      "title": "Tags and Smart Library",
-      "description": "Add user-defined tags and collections that fill themselves using rules, built around one logical library.",
+      "title": "Smart Library and rule-based collections",
+      "description": "Build on the tags and collections available today with collections that update using rules.",
       "status": "planned",
       "category": "Library organization",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
-        "Tag editing, filtering and search.",
-        "Potential rules for author, title, tags, format, reading status and available metadata.",
-        "Organization should preserve book identity and reading data."
+        "Explore rules based on author, title, tags, format, reading status and available metadata.",
+        "Make it easier to combine tags and filters while preserving book identity and reading data."
       ]
     },
     {
@@ -118,7 +108,7 @@
       "status": "planned",
       "category": "Library organization",
       "displayOrder": 20,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Explore bulk metadata editing and better metadata inspection.",
         "Make relationships between multiple linked files easier to understand. Multiple files linked to one book do not necessarily have identical contents.",
@@ -128,11 +118,11 @@
     {
       "id": "calibre-integration",
       "title": "Calibre, after the library foundation",
-      "description": "Bring useful Calibre-managed books and metadata into Aflow Read after tags and organization are established.",
+      "description": "Bring books and metadata from Calibre into Aflow Read after the next library organization improvements.",
       "status": "planned",
       "category": "Library integration",
       "displayOrder": 30,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Explore practical import or transfer workflows, metadata, tags, authors and series.",
         "The mechanism is undecided: file/export workflows or compatible server access may be considered.",
@@ -141,12 +131,12 @@
     },
     {
       "id": "optional-sync",
-      "title": "Optional Apple-device synchronization",
-      "description": "Explore progress, bookmarks, collections, preferences and library restoration across supported Apple devices. Cross-device library and reading-state sync is not currently available.",
+      "title": "Optional library and reading-state sync",
+      "description": "Explore optional synchronization of reading progress, bookmarks, collections and library information across Apple devices after Calibre integration.",
       "status": "exploring",
       "category": "Cross-device reading",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Keep synchronization optional and basic local reading independent.",
         "Preserve meaningful local reading state when sessions diverge; let the reader choose an opening position without silently destroying the alternative.",
@@ -160,7 +150,7 @@
       "status": "exploring",
       "category": "Reading experience",
       "displayOrder": 20,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Build on the existing appearance tools.",
         "Future scope and availability will be decided after design and qualification."
@@ -173,7 +163,7 @@
       "status": "exploring",
       "category": "Reading insights",
       "displayOrder": 30,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Useful personal information rather than a requirement to share reading activity.",
         "Specific metrics and data handling are not yet announced."
@@ -186,7 +176,7 @@
       "status": "exploring",
       "category": "Reading experience",
       "displayOrder": 40,
-      "lastReviewed": "2026-11-05",
+      "lastReviewed": "2026-11-28",
       "details": [
         "Prioritize demonstrated reader needs and verified improvements.",
         "Preserve reading positions and library integrity as the experience evolves."
@@ -204,13 +194,13 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 40,
-      "lastReviewed": "2026-11-12",
-      "releasedVersion": "1.0.1"
+      "lastReviewed": "2026-11-28",
+      "releasedVersion": "1.0.3"
     },
     {
       "id": "personal-library",
       "title": "Your library, under your control",
-      "description": "Import EPUB, PDF and CBZ files or nested folders, browse and search your Bookshelf, and organize publications into collections.",
+      "description": "Import EPUB, PDF, CBZ and CBR files or link folders, browse and search your Bookshelf, and organize publications into collections.",
       "details": [
         "Multiple sources, source inspection and refresh.",
         "Hide, remove or restore publications through reviewed bulk actions. Removing a publication from the library does not automatically delete its files.",
@@ -219,8 +209,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 50,
-      "lastReviewed": "2026-11-12",
-      "releasedVersion": "1.0.1"
+      "lastReviewed": "2026-11-28",
+      "releasedVersion": "1.0.3"
     },
     {
       "id": "adaptive-devices",
@@ -233,8 +223,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 60,
-      "lastReviewed": "2026-11-12",
-      "releasedVersion": "1.0.1"
+      "lastReviewed": "2026-11-28",
+      "releasedVersion": "1.0.3"
     },
     {
       "id": "free-launch",
@@ -247,8 +237,41 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 70,
-      "lastReviewed": "2026-11-12",
-      "releasedVersion": "1.0.1"
+      "lastReviewed": "2026-11-28",
+      "releasedVersion": "1.0.3"
+    },
+    {
+      "id": "fictionbook",
+      "title": "FictionBook (FB2)",
+      "description": "We plan to add FictionBook ebooks to the formats you can read and organize in Aflow Read.",
+      "status": "up-next",
+      "category": "Reading formats",
+      "displayOrder": 10,
+      "lastReviewed": "2026-11-28",
+      "details": []
+    },
+    {
+      "id": "additional-ebook-formats",
+      "title": "More ebook formats",
+      "description": "Explore compatibility with the MOBI and AZW family after FictionBook.",
+      "status": "planned",
+      "category": "Reading formats",
+      "displayOrder": 5,
+      "lastReviewed": "2026-11-28",
+      "details": [
+        "Supported variants will depend on compatibility testing."
+      ]
+    },
+    {
+      "id": "library-tags",
+      "title": "Tags, Favorites and series",
+      "description": "Organize books with custom tags and collections, mark Favorites and filter by series.",
+      "status": "available",
+      "category": "Reading and library",
+      "displayOrder": 55,
+      "lastReviewed": "2026-11-28",
+      "details": [],
+      "releasedVersion": "1.0.3"
     }
   ]
 }

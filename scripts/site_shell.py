@@ -12,3 +12,22 @@ def header(scope='company',current=''):
 def footer():
  groups=''.join('<section class="footer-group" aria-label="'+e(g['label'])+' links"><h2>'+e(g['label'])+'</h2>'+''.join('<a href="'+e(x['href'])+'">'+e(x['label'])+'</a>'for x in g['links'])+'</section>'for g in data()['footerGroups'])
  return '<!-- shared-shell-footer --><footer class="site-footer grouped-footer"><div class="footer-columns">'+groups+'</div><p class="copyright">© 2026 Aflow Labs Limited</p></footer><!-- /shared-shell-footer -->'
+
+
+
+def review_notice(publication):
+    review = publication.get('submittedForReview')
+    if review is None:
+        return ''
+    return (
+        f'<p class="read-note" id="feature-{e(review["id"])}">'
+        f'<strong>Submitted for Review · {e(review["version"])}</strong><br>'
+        f'{e(review["summary"])}</p>'
+    )
+
+
+def product_release_status(publication):
+    release = publication.get('acceptedPublicRelease')
+    if release is None:
+        return '<p class="eyebrow">Preparing for launch</p>'
+    return f'<p class="eyebrow">Available now on the App Store · {e(release["version"])}</p>'

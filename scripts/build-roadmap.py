@@ -6,7 +6,7 @@ and --check before an approved website commit; no new hosting pipeline required.
 """
 from pathlib import Path
 import argparse,datetime,html,json,re,sys,urllib.parse
-from site_shell import header as site_header,footer as site_footer
+from site_shell import header as site_header, footer as site_footer, review_notice
 ROOT=Path(__file__).resolve().parents[1]
 SOURCE=ROOT/'data/aflow-read-roadmap.json'
 OUTPUT=ROOT/'aflow-read/roadmap/index.html'
@@ -18,6 +18,14 @@ def text(value,name):
 def date(value):
     check(isinstance(value,str),'review date must be text')
     datetime.date.fromisoformat(value)
+def release_version(value):
+    text(value, 'release version')
+    parts = value.split('.')
+    check(2 <= len(parts) <= 3 and all(re.fullmatch(r'[0-9]+', part) for part in parts),
+          'release version must be a marketing version')
+    return tuple(int(part) for part in parts) + (0,) * (3 - len(parts))
+
+
 def validate(d,release_evidence=None):
     check(d.get('schemaVersion')==1,'unsupported schema')
     for k in ['product','tagline','reviewNote','expectations','philosophy']:text(d.get(k),k)
@@ -54,12 +62,25 @@ def validate(d,release_evidence=None):
         date(r['releasedOn']);text(r['version'],'public release version')
         check(urllib.parse.urlparse(r['appStoreURL']).scheme=='https'and urllib.parse.urlparse(r['appStoreURL']).netloc=='apps.apple.com','accepted HTTPS App Store URL required')
         for f in available:check(f.get('releasedVersion')==r['version'],'released-version correspondence required')
+    review = d['publication'].get('submittedForReview')
+    if review is not None:
+        check(isinstance(review, dict) and set(review) == {'id', 'version', 'summary'},
+              'submitted update requires an ID, marketing version and summary')
+        check(isinstance(review['id'], str) and re.fullmatch(r'[a-z][a-z0-9-]*', review['id']) is not None,
+              'invalid submitted update ID')
+        check(review['id'] not in ids, 'duplicate submitted update ID')
+        text(review['summary'], 'submitted update summary')
+        submitted_version = release_version(review['version'])
+        if d['publication']['phase'] == 'released':
+            check(submitted_version > release_version(d['publication']['acceptedPublicRelease']['version']),
+                  'submitted update must be newer than the available release')
     return d
 e=lambda x:html.escape(str(x),quote=True)
 def card(f,candidate=False):
     category='Launch foundation · pending release'if candidate else f['category']
     details=''.join('<li>'+e(x)+'</li>'for x in f['details'])
-    return f'<article class="road-card" id="feature-{e(f["id"])}"><p class="road-category">{e(category)}</p><h3>{e(f["title"])}</h3><p>{e(f["description"])}</p><details><summary>More about this direction</summary><ul>{details}</ul></details></article>'
+    disclosure = f'<details><summary>More about this direction</summary><ul>{details}</ul></details>' if details else ''
+    return f'<article class="road-card" id="feature-{e(f["id"])}"><p class="road-category">{e(category)}</p><h3>{e(f["title"])}</h3><p>{e(f["description"])}</p>{disclosure}</article>'
 def render(d):
     nav=''.join(f'<a href="#{s["id"]}">{e(s["title"])}</a>'for s in d['sections'])
     sections=[]
@@ -75,7 +96,7 @@ def render(d):
 <html lang="en-NZ"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore Aflow Read’s direction: more reading formats, smarter library organization, Calibre and optional cross-device experiences. Priorities may change."><link rel="canonical" href="https://aflowlabs.com/aflow-read/roadmap/"><title>Roadmap | Aflow Read</title><link rel="icon" href="/assets/aflow-read/app-icon.png"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/assets/aflow-read.css"><link rel="stylesheet" href="/assets/aflow-read-roadmap.css"><link rel="stylesheet" href="/assets/site-layout.css"><script src="/assets/navigation.js" defer></script></head>
 <body class="read-page roadmap-page"><a class="skip-link" href="#main">Skip to content</a>{site_header('product','roadmap')}
 <main id="main" class="read-shell"><section class="road-hero"><div><p class="eyebrow">Built around the books you own</p><h1>A little further.<br>A little more yours.</h1><p class="road-lede">{e(d['tagline'])}</p><p>{e(d['philosophy'])}</p></div><aside class="road-review" aria-label="Roadmap review"><span class="road-review-label">Last reviewed</span><time datetime="{e(d['lastReviewed'])}">{datetime.date.fromisoformat(d['lastReviewed']).strftime('%-d %B %Y')}</time><p>{e(d['reviewNote'])}</p><a href="{e(d['contact']['url'])}">{e(d['contact']['label'])} <span aria-hidden="true">↗</span></a></aside></section>
-<div class="road-notice"><strong>Direction, not a deadline.</strong><p>{e(d['expectations'])}</p></div><p class="road-availability">{e(d['publication']['notice'])}</p><nav class="road-jump" aria-label="Roadmap sections">{nav}</nav>
+<div class="road-notice"><strong>Direction, not a deadline.</strong><p>{e(d['expectations'])}</p></div><p class="road-availability">{e(d['publication']['notice'])}</p>{review_notice(d['publication'])}<nav class="road-jump" aria-label="Roadmap sections">{nav}</nav>
 {''.join(sections)}
 <aside class="road-performance"><p class="eyebrow">A priority in every phase</p><h2>{e(d['performance']['title'])}</h2><p>{e(d['performance']['description'])}</p></aside>
 <section class="road-feedback"><h2>What would make your library feel more yours?</h2><p>Tell us about the reading or library problem you want to solve. Ideas help shape priorities; they are not promises of a particular release.</p><div class="read-actions"><a class="button primary" href="{e(d['contact']['url'])}">{e(d['contact']['label'])}</a><a class="button secondary" href="{e(d['contact']['supportUrl'])}">Get help with Aflow Read</a></div></section></main>

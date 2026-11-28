@@ -32,6 +32,16 @@ def promote(x):
 reject('public release requires evidence',promote)
 reject('internal acceptance evidence rejected',promote,dict(release,publicReleaseAccepted=False))
 reject('mismatched accepted release rejected',promote,dict(release,publicReleaseAccepted=True,version='2.0'))
+if d['publication'].get('submittedForReview'):
+    reject('submitted marketing version must differ from available',
+           lambda x: x['publication']['submittedForReview'].update(version=x['publication']['acceptedPublicRelease']['version']),
+           proof)
+    reject('submitted update cannot duplicate an available feature ID',
+           lambda x: x['publication']['submittedForReview'].update(id=x['features'][0]['id']),
+           proof)
+    reject('submitted update cannot publish an internal build field',
+           lambda x: x['publication']['submittedForReview'].update(build=123),
+           proof)
 x=copy.deepcopy(d);promote(x);m.validate(x,dict(release,publicReleaseAccepted=True));checks.append('matching accepted-public-release boundary')
 x=copy.deepcopy(d);x['features'][0]['title']='<script>alert("x")</script>'
 assert '<script>'not in m.render(x)and '&lt;script&gt;'in m.render(x);checks.append('content escaped')
