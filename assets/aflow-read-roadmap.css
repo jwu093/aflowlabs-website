@@ -3,3 +3,15 @@
 @media(max-width:760px){.road-hero{grid-template-columns:1fr;padding:40px 0 30px;gap:26px}.road-review{padding:23px}.road-cards{grid-template-columns:1fr}.road-section-header{grid-template-columns:38px minmax(0,1fr);gap:15px}.road-section{padding:34px 0}.road-card{padding:22px}.road-performance{padding:24px}.road-hero h1{font-size:clamp(2.5rem,9vw,3.5rem)}}
 @media(max-width:380px){.road-jump a{flex:1 1 42%;padding-inline:12px}.road-review time{font-size:1.5rem}}
 @media(prefers-reduced-motion:reduce){.roadmap-page{scroll-behavior:auto}}
+
+.road-overview {margin:34px 0;padding:clamp(18px,4vw,38px);border:1px solid var(--read-line);border-radius:20px;background:var(--read-card)}
+.road-overview h2 {margin:0 0 10px;font-size:clamp(1.65rem,3vw,2.25rem);line-height:1.2}
+.road-overview p {color:var(--read-muted);line-height:1.6}
+.road-overview ol {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:24px 0 0;padding:0;list-style:none}
+.road-overview li {padding-top:14px;border-top:2px solid var(--read-line);min-width:0}
+.road-overview-status {font-size:.86rem;font-weight:700;color:var(--read-accent)}
+.road-overview h3 {margin:5px 0;font-size:1.15rem;line-height:1.3}
+.road-overview h3 a {color:var(--read-ink);text-underline-offset:4px}
+.road-overview li p {margin:6px 0 0;font-size:.94rem}
+@media(max-width:900px){.road-overview ol{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){.road-overview ol{grid-template-columns:1fr;gap:16px}}

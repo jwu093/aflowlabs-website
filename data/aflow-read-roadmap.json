@@ -16,7 +16,13 @@
       "id": "plain-text",
       "version": "1.0.4",
       "summary": "Adds plain-text (TXT) reading and includes stability and reliability improvements. The update is awaiting App Review and is not yet available to download."
-    }
+    },
+    "availableFormats": [
+      "EPUB",
+      "PDF",
+      "CBZ",
+      "CBR"
+    ]
   },
   "expectations": "This roadmap shares our direction, not guaranteed release commitments. Priorities, scope and order may change as we learn from readers and testing. No release dates or future prices are promised.",
   "philosophy": "A native reading experience for iPhone and iPad, built around the books you own. Basic reading and library management should not depend on a subscription, a cloud service or an external library-management tool.",

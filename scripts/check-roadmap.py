@@ -23,6 +23,15 @@ def promote_internal(x):
     x['publication'].update(phase='prelaunch',acceptedPublicRelease=None)
     x['features'][0].update(status='available',releasedVersion='1.0')
 reject('TestFlight is not public availability',promote_internal)
+def advertise_unreleased_txt(x):
+    formats = x['publication']['availableFormats']
+    if 'TXT' not in formats:
+        formats.append('TXT')
+    for feature in x['features']:
+        if feature['id'] == 'plain-text':
+            feature.update(status='up-next', displayOrder=-1)
+
+reject('TXT cannot appear in available formats without an available feature', advertise_unreleased_txt, proof)
 release={'version':'1.0','releasedOn':'2026-11-05','appStoreURL':'https://apps.apple.com/nz/app/example/id123456789'}
 def promote(x):
     x['publication'].update(phase='released',acceptedPublicRelease=release)
@@ -43,6 +52,22 @@ if d['publication'].get('submittedForReview'):
            lambda x: x['publication']['submittedForReview'].update(build=123),
            proof)
 x=copy.deepcopy(d);promote(x);m.validate(x,dict(release,publicReleaseAccepted=True));checks.append('matching accepted-public-release boundary')
+if d['publication'].get('submittedForReview', {}).get('id') == 'plain-text':
+    x = copy.deepcopy(d)
+    review = x['publication'].pop('submittedForReview')
+    x['publication']['acceptedPublicRelease']['version'] = review['version']
+    x['publication']['availableFormats'].append('TXT')
+    x['features'].append({
+        'id': 'plain-text', 'title': 'Plain text', 'description': 'Read TXT files.',
+        'details': [], 'status': 'available', 'category': 'Reading formats', 'displayOrder': -1,
+        'lastReviewed': x['lastReviewed'],
+    })
+    for feature in x['features']:
+        if feature['status'] == 'available':
+            feature['releasedVersion'] = review['version']
+    assert 'Submitted for Review' not in m.render(m.validate(x, {**x['publication']['acceptedPublicRelease'], 'publicReleaseAccepted': True}))
+    assert 'Available · ' + review['version'] in m.overview(x)
+    checks.append('verified public TXT renders without the older submission label')
 x=copy.deepcopy(d);x['features'][0]['title']='<script>alert("x")</script>'
 assert '<script>'not in m.render(x)and '&lt;script&gt;'in m.render(x);checks.append('content escaped')
 assert json.dumps(d,sort_keys=True)==original;checks.append('review date and source unchanged')
@@ -58,8 +83,10 @@ class Document(HTMLParser):
         for k in ['href','src']:
             if k in a:self.refs.append(a[k])
         if tag in ['iframe','form']:raise AssertionError('unexpected active content')
-        if tag=='script':assert a.get('src')=='/assets/navigation.js'and 'defer'in a,'unclassified script'
-        if tag=='script':self.refs.append(a['src'])
+        if 'srcset' in a:
+            self.refs.extend(candidate.strip().split()[0] for candidate in a['srcset'].split(','))
+        if tag == 'script' and a != {'type': 'application/ld+json'}:
+            assert a.get('src') == '/assets/navigation.js' and 'defer' in a, 'unclassified script'
 pages={}
 for page in ROOT.rglob('*.html'):
     if '.git'in page.parts:continue
@@ -81,5 +108,5 @@ assert road.h1==1 and road.main==1
 assert road.canonical==['https://aflowlabs.com/aflow-read/roadmap/']
 assert all(s in road.ids for s in m.STATUSES)
 assert not re.search(r'\b[0-9a-f]{40}\b|/Users/|/Volumes/|LAUNCH-[A-Z]|TestFlight',m.OUTPUT.read_text()),'internal evidence leaked into public page'
-checks+=['all site local assets/routes/fragments resolve','single h1/main and exact canonical','only classified local navigation script; no embeds/forms','no internal IDs or private paths']
+checks+=['all site local assets/routes/fragments resolve','single h1/main and exact canonical','classified local navigation and structured metadata; no embeds/forms','no internal IDs or private paths']
 print(json.dumps({'status':'PASS','checks':checks,'HTMLPagesChecked':len(pages),'futureFeatures':len(d['features']),'launchPreviewCards':len(d['launchFoundation']),'availableFeatures':sum(f['status']=='available'for f in d['features']),'lastReviewed':d['lastReviewed']},indent=2))
