@@ -2,26 +2,22 @@
   "schemaVersion": 1,
   "product": "Aflow Read",
   "tagline": "Your books. Your space. Your reading experience.",
-  "lastReviewed": "2026-11-28",
-  "reviewNote": "Checked current App Store availability, the submitted TXT update and the next development priorities.",
+  "lastReviewed": "2026-11-29",
+  "reviewNote": "Reviewed the public 1.0.4 release and the new plain text support. FictionBook remains the next planned format.",
   "publication": {
     "phase": "released",
     "acceptedPublicRelease": {
-      "version": "1.0.3",
-      "releasedOn": "2026-11-24",
+      "version": "1.0.4",
+      "releasedOn": "2026-11-29",
       "appStoreURL": "https://apps.apple.com/app/id6806921026"
     },
-    "notice": "Available on the App Store: Aflow Read 1.0.3 for iPhone and iPad, with EPUB, PDF, CBZ and CBR support.",
-    "submittedForReview": {
-      "id": "plain-text",
-      "version": "1.0.4",
-      "summary": "Adds plain-text (TXT) reading and includes stability and reliability improvements. The update is awaiting App Review and is not yet available to download."
-    },
+    "notice": "Aflow Read 1.0.4 is available on the App Store for iPhone and iPad. The update adds TXT reading and includes stability and reliability improvements.",
     "availableFormats": [
       "EPUB",
       "PDF",
       "CBZ",
-      "CBR"
+      "CBR",
+      "TXT"
     ]
   },
   "expectations": "This roadmap shares our direction, not guaranteed release commitments. Priorities, scope and order may change as we learn from readers and testing. No release dates or future prices are promised.",
@@ -40,7 +36,7 @@
       "id": "available",
       "title": "Available Now",
       "eyebrow": "In the public release",
-      "description": "Read and organize your own EPUB ebooks, PDF documents, and CBZ and CBR comics with Aflow Read 1.0.3.",
+      "description": "Read and organize your own EPUB ebooks, PDF documents, CBZ and CBR comics, and plain text files with Aflow Read 1.0.4.",
       "emptyMessage": ""
     },
     {
@@ -71,13 +67,13 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-28",
+      "lastReviewed": "2026-11-29",
       "details": [
         "Page navigation and zoom.",
         "Bookmarks and saved reading progress.",
         "Import and organize PDFs in your personal library."
       ],
-      "releasedVersion": "1.0.3"
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "comic-formats",
@@ -86,13 +82,13 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 20,
-      "lastReviewed": "2026-11-28",
+      "lastReviewed": "2026-11-29",
       "details": [
         "Zoom, reading direction and flexible page layouts.",
         "Bookmarks and saved reading progress.",
         "Bring your own CBZ and CBR files; comics are not included."
       ],
-      "releasedVersion": "1.0.3"
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "tags-smart-collections",
@@ -200,13 +196,13 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 40,
-      "lastReviewed": "2026-11-28",
-      "releasedVersion": "1.0.3"
+      "lastReviewed": "2026-11-29",
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "personal-library",
       "title": "Your library, under your control",
-      "description": "Import EPUB, PDF, CBZ and CBR files or link folders, browse and search your Bookshelf, and organize publications into collections.",
+      "description": "Import EPUB, PDF, CBZ, CBR and TXT files or link folders, browse and search your Bookshelf, and organize publications into collections.",
       "details": [
         "Multiple sources, source inspection and refresh.",
         "Hide, remove or restore publications through reviewed bulk actions. Removing a publication from the library does not automatically delete its files.",
@@ -215,8 +211,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 50,
-      "lastReviewed": "2026-11-28",
-      "releasedVersion": "1.0.3"
+      "lastReviewed": "2026-11-29",
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "adaptive-devices",
@@ -229,8 +225,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 60,
-      "lastReviewed": "2026-11-28",
-      "releasedVersion": "1.0.3"
+      "lastReviewed": "2026-11-29",
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "free-launch",
@@ -243,8 +239,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 70,
-      "lastReviewed": "2026-11-28",
-      "releasedVersion": "1.0.3"
+      "lastReviewed": "2026-11-29",
+      "releasedVersion": "1.0.4"
     },
     {
       "id": "fictionbook",
@@ -275,9 +271,23 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 55,
-      "lastReviewed": "2026-11-28",
+      "lastReviewed": "2026-11-29",
       "details": [],
-      "releasedVersion": "1.0.3"
+      "releasedVersion": "1.0.4"
+    },
+    {
+      "id": "plain-text",
+      "title": "Plain text (TXT) reading",
+      "description": "Read plain text in the shared Reader, with appearance controls and saved reading tools. This update also includes stability and reliability improvements.",
+      "status": "available",
+      "category": "Reading formats",
+      "displayOrder": 30,
+      "lastReviewed": "2026-11-29",
+      "releasedVersion": "1.0.4",
+      "details": [
+        "Use supported reading layouts, search, bookmarks, highlights and notes.",
+        "If the app cannot reliably determine the text encoding, compare the available previews before opening."
+      ]
     }
   ]
 }
