@@ -58,6 +58,8 @@ def validate(d,release_evidence=None):
     check(len(set(formats)) == len(formats), 'available formats must be unique')
     if 'TXT' in formats:
         check(any(f['id'] == 'plain-text' for f in available), 'available TXT requires an available feature')
+    if 'FB2' in formats:
+        check(any(f['id'] == 'fictionbook' for f in available), 'available FB2 requires an available feature')
     if d['publication']['phase'] == 'prelaunch':
         check(not formats, 'prelaunch must not list available formats')
     if d['publication']['phase']=='prelaunch':
@@ -107,8 +109,17 @@ def overview(d):
     elif 'plain-text' in features and features['plain-text']['status'] == 'available':
         txt = features['plain-text']
         rows.append(('TXT and stability', f'Available · {txt["releasedVersion"]}', txt['description'], '#feature-plain-text'))
+    fictionbook = features['fictionbook']
+    if fictionbook['status'] == 'available':
+        rows.append((fictionbook['title'], f'Available · {fictionbook["releasedVersion"]}',
+                     fictionbook['description'], '#feature-fictionbook'))
+        next_format = features['additional-ebook-formats']
+        format_row = (next_format['title'], next_format['id'], next_format['description'])
+    else:
+        format_row = ('Expanded format support', 'fictionbook',
+                      f'{fictionbook["title"]}. {features["additional-ebook-formats"]["description"]}')
     for title, key, summary in (
-        ('Expanded format support', 'fictionbook', f'{features["fictionbook"]["title"]}. {features["additional-ebook-formats"]["description"]}'),
+        format_row,
         ('Smart Library', 'tags-smart-collections', features['tags-smart-collections']['description']),
         ('Calibre integration', 'calibre-integration', features['calibre-integration']['description']),
         ('Optional cross-device experiences', 'optional-sync', features['optional-sync']['description']),

@@ -32,6 +32,16 @@ def advertise_unreleased_txt(x):
             feature.update(status='up-next', displayOrder=-1)
 
 reject('TXT cannot appear in available formats without an available feature', advertise_unreleased_txt, proof)
+
+def advertise_unreleased_fb2(x):
+    formats = x['publication']['availableFormats']
+    if 'FB2' not in formats:
+        formats.append('FB2')
+    for feature in x['features']:
+        if feature['id'] == 'fictionbook':
+            feature['status'] = 'planned'
+            feature['displayOrder'] = -1
+reject('FB2 cannot appear in available formats without an available feature', advertise_unreleased_fb2, proof)
 release={'version':'1.0','releasedOn':'2026-11-05','appStoreURL':'https://apps.apple.com/nz/app/example/id123456789'}
 def promote(x):
     x['publication'].update(phase='released',acceptedPublicRelease=release)

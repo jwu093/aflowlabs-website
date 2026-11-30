@@ -2,22 +2,23 @@
   "schemaVersion": 1,
   "product": "Aflow Read",
   "tagline": "Your books. Your space. Your reading experience.",
-  "lastReviewed": "2026-11-29",
-  "reviewNote": "Reviewed the public 1.0.4 release and the new plain text support. FictionBook remains the next planned format.",
+  "lastReviewed": "2026-12-01",
+  "reviewNote": "Reviewed the public 1.0.5 release, including FictionBook support and linked-folder reliability improvements. MOBI and AZW are up next.",
   "publication": {
     "phase": "released",
     "acceptedPublicRelease": {
-      "version": "1.0.4",
-      "releasedOn": "2026-11-29",
+      "version": "1.0.5",
+      "releasedOn": "2026-12-01",
       "appStoreURL": "https://apps.apple.com/app/id6806921026"
     },
-    "notice": "Aflow Read 1.0.4 is available on the App Store for iPhone and iPad. The update adds TXT reading and includes stability and reliability improvements.",
+    "notice": "Aflow Read 1.0.5 is available for iPhone and iPad. It adds FictionBook support and improves linked-folder reliability, file availability information and library refresh stability.",
     "availableFormats": [
       "EPUB",
       "PDF",
       "CBZ",
       "CBR",
-      "TXT"
+      "TXT",
+      "FB2"
     ]
   },
   "expectations": "This roadmap shares our direction, not guaranteed release commitments. Priorities, scope and order may change as we learn from readers and testing. No release dates or future prices are promised.",
@@ -36,20 +37,20 @@
       "id": "available",
       "title": "Available Now",
       "eyebrow": "In the public release",
-      "description": "Read and organize your own EPUB ebooks, PDF documents, CBZ and CBR comics, and plain text files with Aflow Read 1.0.4.",
+      "description": "Read and organize your EPUB, PDF, CBZ, CBR, TXT and FictionBook files with Aflow Read 1.0.5.",
       "emptyMessage": ""
     },
     {
       "id": "up-next",
       "title": "Up Next",
       "eyebrow": "First development priority",
-      "description": "FictionBook (FB2) is the next planned format."
+      "description": "Compatibility with the MOBI and AZW family is the next development priority."
     },
     {
       "id": "planned",
       "title": "Planned",
       "eyebrow": "Formats, organization and integration",
-      "description": "After FB2, we plan to explore more ebook formats, then expand library organization and work on Calibre integration."
+      "description": "After the next format work, we plan to expand library organization and then work on Calibre integration."
     },
     {
       "id": "exploring",
@@ -67,13 +68,13 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-29",
+      "lastReviewed": "2026-12-01",
       "details": [
         "Page navigation and zoom.",
         "Bookmarks and saved reading progress.",
         "Import and organize PDFs in your personal library."
       ],
-      "releasedVersion": "1.0.4"
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "comic-formats",
@@ -82,13 +83,13 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 20,
-      "lastReviewed": "2026-11-29",
+      "lastReviewed": "2026-12-01",
       "details": [
         "Zoom, reading direction and flexible page layouts.",
         "Bookmarks and saved reading progress.",
         "Bring your own CBZ and CBR files; comics are not included."
       ],
-      "releasedVersion": "1.0.4"
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "tags-smart-collections",
@@ -196,13 +197,13 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 40,
-      "lastReviewed": "2026-11-29",
-      "releasedVersion": "1.0.4"
+      "lastReviewed": "2026-12-01",
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "personal-library",
       "title": "Your library, under your control",
-      "description": "Import EPUB, PDF, CBZ, CBR and TXT files or link folders, browse and search your Bookshelf, and organize publications into collections.",
+      "description": "Import ebooks, documents and comics or link folders, browse and search your Bookshelf, and organize publications into collections.",
       "details": [
         "Multiple sources, source inspection and refresh.",
         "Hide, remove or restore publications through reviewed bulk actions. Removing a publication from the library does not automatically delete its files.",
@@ -211,8 +212,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 50,
-      "lastReviewed": "2026-11-29",
-      "releasedVersion": "1.0.4"
+      "lastReviewed": "2026-12-01",
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "adaptive-devices",
@@ -225,8 +226,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 60,
-      "lastReviewed": "2026-11-29",
-      "releasedVersion": "1.0.4"
+      "lastReviewed": "2026-12-01",
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "free-launch",
@@ -239,30 +240,32 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 70,
-      "lastReviewed": "2026-11-29",
-      "releasedVersion": "1.0.4"
+      "lastReviewed": "2026-12-01",
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "fictionbook",
-      "title": "FictionBook (FB2)",
-      "description": "We plan to add FictionBook ebooks to the formats you can read and organize in Aflow Read.",
-      "status": "up-next",
+      "title": "FictionBook — FB2, FB2.ZIP and FBZ",
+      "description": "Read plain and compressed FictionBook books from your personal library.",
+      "status": "available",
       "category": "Reading formats",
-      "displayOrder": 10,
-      "lastReviewed": "2026-11-28",
-      "details": []
+      "displayOrder": 35,
+      "lastReviewed": "2026-12-01",
+      "details": [
+        "Add supported FictionBook files in the app or discover them in linked folders using the single FB2 format option.",
+        "Use supported appearance settings, Contents, search and saved reading tools."
+      ],
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "additional-ebook-formats",
-      "title": "More ebook formats",
-      "description": "Explore compatibility with the MOBI and AZW family after FictionBook.",
-      "status": "planned",
+      "title": "MOBI and AZW",
+      "description": "Explore compatibility with the MOBI and AZW family. Supported variants will depend on compatibility testing.",
+      "status": "up-next",
       "category": "Reading formats",
-      "displayOrder": 5,
-      "lastReviewed": "2026-11-28",
-      "details": [
-        "Supported variants will depend on compatibility testing."
-      ]
+      "displayOrder": 10,
+      "lastReviewed": "2026-12-01",
+      "details": []
     },
     {
       "id": "library-tags",
@@ -271,19 +274,19 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 55,
-      "lastReviewed": "2026-11-29",
+      "lastReviewed": "2026-12-01",
       "details": [],
-      "releasedVersion": "1.0.4"
+      "releasedVersion": "1.0.5"
     },
     {
       "id": "plain-text",
       "title": "Plain text (TXT) reading",
-      "description": "Read plain text in the shared Reader, with appearance controls and saved reading tools. This update also includes stability and reliability improvements.",
+      "description": "Read plain text in the shared Reader, with appearance controls and saved reading tools.",
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 30,
-      "lastReviewed": "2026-11-29",
-      "releasedVersion": "1.0.4",
+      "lastReviewed": "2026-12-01",
+      "releasedVersion": "1.0.5",
       "details": [
         "Use supported reading layouts, search, bookmarks, highlights and notes.",
         "If the app cannot reliably determine the text encoding, compare the available previews before opening."
