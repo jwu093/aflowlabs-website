@@ -2,23 +2,26 @@
   "schemaVersion": 1,
   "product": "Aflow Read",
   "tagline": "Your books. Your space. Your reading experience.",
-  "lastReviewed": "2026-12-01",
-  "reviewNote": "Reviewed the public 1.0.5 release, including FictionBook support and linked-folder reliability improvements. MOBI and AZW are up next.",
+  "lastReviewed": "2026-12-08",
+  "reviewNote": "Reviewed 1.0.6 Kindle support, folder navigation and restoration. Smart Library is the next planning priority.",
   "publication": {
     "phase": "released",
     "acceptedPublicRelease": {
-      "version": "1.0.5",
-      "releasedOn": "2026-12-01",
+      "version": "1.0.6",
+      "releasedOn": "2026-12-08",
       "appStoreURL": "https://apps.apple.com/app/id6806921026"
     },
-    "notice": "Aflow Read 1.0.5 is available for iPhone and iPad. It adds FictionBook support and improves linked-folder reliability, file availability information and library refresh stability.",
+    "notice": "Aflow Read 1.0.6 adds support for DRM-free Kindle files, improves linked-folder navigation and makes removed books easier to restore.",
     "availableFormats": [
       "EPUB",
       "PDF",
+      "TXT",
+      "FB2",
       "CBZ",
       "CBR",
-      "TXT",
-      "FB2"
+      "MOBI",
+      "AZW",
+      "AZW3"
     ]
   },
   "expectations": "This roadmap shares our direction, not guaranteed release commitments. Priorities, scope and order may change as we learn from readers and testing. No release dates or future prices are promised.",
@@ -37,20 +40,20 @@
       "id": "available",
       "title": "Available Now",
       "eyebrow": "In the public release",
-      "description": "Read and organize your EPUB, PDF, CBZ, CBR, TXT and FictionBook files with Aflow Read 1.0.5.",
+      "description": "Read and organize EPUB, PDF, TXT, FictionBook, CBZ, CBR and supported DRM-free Kindle files.",
       "emptyMessage": ""
     },
     {
       "id": "up-next",
       "title": "Up Next",
       "eyebrow": "First development priority",
-      "description": "Compatibility with the MOBI and AZW family is the next development priority."
+      "description": "Smart Library planning starts with organizing larger collections and keeping library browsing responsive."
     },
     {
       "id": "planned",
       "title": "Planned",
       "eyebrow": "Formats, organization and integration",
-      "description": "After the next format work, we plan to expand library organization and then work on Calibre integration."
+      "description": "Reader improvements come before work on Calibre integration. Priorities and scope may change."
     },
     {
       "id": "exploring",
@@ -68,13 +71,13 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 10,
-      "lastReviewed": "2026-12-01",
+      "lastReviewed": "2026-12-08",
       "details": [
         "Page navigation and zoom.",
         "Bookmarks and saved reading progress.",
         "Import and organize PDFs in your personal library."
       ],
-      "releasedVersion": "1.0.5"
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "comic-formats",
@@ -83,22 +86,22 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 20,
-      "lastReviewed": "2026-12-01",
+      "lastReviewed": "2026-12-08",
       "details": [
         "Zoom, reading direction and flexible page layouts.",
         "Bookmarks and saved reading progress.",
         "Bring your own CBZ and CBR files; comics are not included."
       ],
-      "releasedVersion": "1.0.5"
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "tags-smart-collections",
       "title": "Smart Library and rule-based collections",
       "description": "Build on the tags and collections available today with collections that update using rules.",
-      "status": "planned",
+      "status": "up-next",
       "category": "Library organization",
       "displayOrder": 10,
-      "lastReviewed": "2026-11-28",
+      "lastReviewed": "2026-12-08",
       "details": [
         "Explore rules based on author, title, tags, format, reading status and available metadata.",
         "Make it easier to combine tags and filters while preserving book identity and reading data."
@@ -176,10 +179,10 @@
       "id": "reading-refinements",
       "title": "Keep improving everyday reading",
       "description": "Continue work on navigation, chapter transitions, complex EPUBs, image-heavy books, accessibility and supported language or reading-direction scenarios.",
-      "status": "exploring",
+      "status": "planned",
       "category": "Reading experience",
-      "displayOrder": 40,
-      "lastReviewed": "2026-11-28",
+      "displayOrder": 10,
+      "lastReviewed": "2026-12-08",
       "details": [
         "Prioritize demonstrated reader needs and verified improvements.",
         "Preserve reading positions and library integrity as the experience evolves."
@@ -197,23 +200,22 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 40,
-      "lastReviewed": "2026-12-01",
-      "releasedVersion": "1.0.5"
+      "lastReviewed": "2026-12-08",
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "personal-library",
       "title": "Your library, under your control",
-      "description": "Import ebooks, documents and comics or link folders, browse and search your Bookshelf, and organize publications into collections.",
+      "description": "Import files or link folders, browse and search Bookshelf, and organize your collection.",
       "details": [
-        "Multiple sources, source inspection and refresh.",
-        "Hide, remove or restore publications through reviewed bulk actions. Removing a publication from the library does not automatically delete its files.",
-        "Local storage and optional iCloud Drive copy management; reading state and automatic cross-device library synchronization are separate."
+        "Open linked-folder contents directly. Unlink or relink a folder while keeping the original files and reading information.",
+        "Restore eligible removed books individually or in bulk."
       ],
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 50,
-      "lastReviewed": "2026-12-01",
-      "releasedVersion": "1.0.5"
+      "lastReviewed": "2026-12-08",
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "adaptive-devices",
@@ -226,8 +228,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 60,
-      "lastReviewed": "2026-12-01",
-      "releasedVersion": "1.0.5"
+      "lastReviewed": "2026-12-08",
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "free-launch",
@@ -240,8 +242,8 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 70,
-      "lastReviewed": "2026-12-01",
-      "releasedVersion": "1.0.5"
+      "lastReviewed": "2026-12-08",
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "fictionbook",
@@ -250,22 +252,26 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 35,
-      "lastReviewed": "2026-12-01",
+      "lastReviewed": "2026-12-08",
       "details": [
         "Add supported FictionBook files in the app or discover them in linked folders using the single FB2 format option.",
         "Use supported appearance settings, Contents, search and saved reading tools."
       ],
-      "releasedVersion": "1.0.5"
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "additional-ebook-formats",
-      "title": "MOBI and AZW",
-      "description": "Explore compatibility with the MOBI and AZW family. Supported variants will depend on compatibility testing.",
-      "status": "up-next",
+      "title": "DRM-free MOBI, AZW and AZW3",
+      "description": "Read supported DRM-free legacy MOBI, compatible AZW and reflowable AZW3.",
+      "status": "available",
       "category": "Reading formats",
-      "displayOrder": 10,
-      "lastReviewed": "2026-12-01",
-      "details": []
+      "displayOrder": 36,
+      "lastReviewed": "2026-12-08",
+      "details": [
+        "Discover supported books in linked folders or add files individually.",
+        "Use supported Contents, search, appearance, bookmarks, highlights and notes."
+      ],
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "library-tags",
@@ -274,9 +280,9 @@
       "status": "available",
       "category": "Reading and library",
       "displayOrder": 55,
-      "lastReviewed": "2026-12-01",
+      "lastReviewed": "2026-12-08",
       "details": [],
-      "releasedVersion": "1.0.5"
+      "releasedVersion": "1.0.6"
     },
     {
       "id": "plain-text",
@@ -285,8 +291,8 @@
       "status": "available",
       "category": "Reading formats",
       "displayOrder": 30,
-      "lastReviewed": "2026-12-01",
-      "releasedVersion": "1.0.5",
+      "lastReviewed": "2026-12-08",
+      "releasedVersion": "1.0.6",
       "details": [
         "Use supported reading layouts, search, bookmarks, highlights and notes.",
         "If the app cannot reliably determine the text encoding, compare the available previews before opening."
